@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atif | Front-End Web Developer</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,Helvetica,sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#050816;
+color:white;
+}
+
+a{
+text-decoration:none;
+color:white;
+}
+
+.container{
+width:90%;
+max-width:1200px;
+margin:auto;
+}
+
+/* NAVBAR */
+
+nav{
+width:100%;
+position:fixed;
+top:0;
+left:0;
+z-index:1000;
+background:rgba(0,0,0,.4);
+backdrop-filter:blur(15px);
+}
+
+nav .container{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 0;
+}
+
+.logo{
+font-size:28px;
+font-weight:bold;
+color:#00d9ff;
+letter-spacing:2px;
+}
+
+nav ul{
+display:flex;
+list-style:none;
+gap:35px;
+}
+
+nav ul li a{
+transition:.3s;
+font-weight:bold;
+}
+
+nav ul li a:hover{
+color:#00d9ff;
+}
+
+.btn{
+padding:12px 28px;
+border:2px solid #00d9ff;
+border-radius:40px;
+display:inline-block;
+transition:.4s;
+font-weight:bold;
+}
+
+.btn:hover{
+background:#00d9ff;
+color:black;
+box-shadow:0 0 25px #00d9ff;
+}
+
+/* HERO */
+
+.hero{
+min-height:100vh;
+display:flex;
+align-items:center;
+}
+
+.hero-content{
+display:grid;
+grid-template-columns:1fr 1fr;
+align-items:center;
+gap:60px;
+}
+
+.left h3{
+font-size:22px;
+color:#00d9ff;
+margin-bottom:10px;
+}
+
+.left h1{
+font-size:65px;
+margin-bottom:10px;
+}
+
+.left h2{
+font-size:34px;
+color:#00d9ff;
+margin-bottom:20px;
+}
+
+.left p{
+font-size:18px;
+line-height:30px;
+color:#cfcfcf;
+margin-bottom:35px;
+}
+
+.buttons{
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.right{
+display:flex;
+justify-content:center;
+}
+
+
+.image-box{
+width:420px;
+height:420px;
+border-radius:50%;
+padding:8px;
+background:linear-gradient(45deg,#00d9ff,#0077ff,#00d9ff);
+}
+
+
+.image-box img{
+width:100%;
+height:100%;
+border-radius:50%;
+object-fit:cover;
+border:8px solid #050816;
+}
+
+@keyframes rotate{
+
+0%{
+transform:rotate(0deg);
+}
+
+100%{
+transform:rotate(360deg);
+}
+
+}
+
+/* Responsive */
+
+@media(max-width:900px){
+
+.hero-content{
+grid-template-columns:1fr;
+text-align:center;
+}
+
+.left h1{
+font-size:45px;
+}
+
+.left h2{
+font-size:26px;
+}
+
+.image-box{
+width:300px;
+height:300px;
+margin-top:40px;
+}
+
+.buttons{
+justify-content:center;
+}
+
+nav ul{
+display:none;
+}
+
+
+}
+/* SERVICES */
+
+.services{
+
+padding:100px 0;
+
+}
+
+.service-grid{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+
+gap:25px;
+
+}
+
+.service-card{
+
+background:#0d1228;
+
+padding:35px;
+
+border-radius:20px;
+
+border:2px solid #1b2248;
+
+transition:.4s;
+
+text-align:center;
+
+}
+
+.service-card:hover{
+
+transform:translateY(-12px);
+
+border-color:#00d9ff;
+
+box-shadow:0 0 25px rgba(0,217,255,.4);
+
+}
+
+.icon{
+
+font-size:50px;
+
+margin-bottom:20px;
+
+}
+
+.service-card h3{
+
+margin-bottom:15px;
+
+}
+
+.service-card p{
+
+color:#ccc;
+
+line-height:28px;
+
+}
+
+/* EXPERIENCE */
+
+.experience{
+
+padding:100px 0;
+
+}
+
+.experience-card{
+
+background:#0d1228;
+
+padding:45px;
+
+border-radius:20px;
+
+border-left:6px solid #00d9ff;
+
+}
+
+.experience-card h3{
+
+font-size:32px;
+
+margin-bottom:10px;
+
+}
+
+.experience-card h4{
+
+color:#00d9ff;
+
+margin-bottom:20px;
+
+}
+
+.experience-card p{
+
+line-height:32px;
+
+color:#ccc;
+
+}
+
+/* PROJECTS */
+
+.projects{
+
+padding:100px 0;
+
+}
+
+.project-grid{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+
+gap:25px;
+
+}
+
+.project-card{
+
+background:#0d1228;
+
+padding:35px;
+
+border-radius:20px;
+
+border:2px solid #1b2248;
+
+transition:.4s;
+
+text-align:center;
+
+}
+
+.project-card:hover{
+
+transform:translateY(-10px);
+
+border-color:#00d9ff;
+
+box-shadow:0 0 30px rgba(0,217,255,.4);
+
+}
+
+.project-card h3{
+
+margin-bottom:15px;
+
+}
+
+.project-card p{
+
+margin-bottom:25px;
+
+line-height:28px;
+
+color:#ccc;
+
+}
+
+</style>
+
+</head>
+<body>
+
+<nav>
+
+<div class="container">
+
+<div class="logo">
+ATIF
+</div>
+
+<ul>
+
+<li><a href="#">Home</a></li>
+<li><a href="#">About</a></li>
+<li><a href="#">Skills</a></li>
+<li><a href="#">Services</a></li>
+<li><a href="#">Projects</a></li>
+<li><a href="#">Contact</a></li>
+
+</ul>
+
+<a href="#" class="btn">Hire Me</a>
+
+</div>
+
+</nav>
+
+<section class="hero">
+
+<div class="container hero-content">
+
+<div class="left">
+
+<h3>Hello, I'm</h3>
+
+<h1>Atif</h1>
+
+<h2>Front-End Web Developer</h2>
+
+<p>
+
+I create modern, responsive and user-friendly websites using HTML and CSS.
+I have 6 months of experience building clean interfaces and professional web pages.
+My goal is to deliver attractive websites that help businesses grow online.
+
+</p>
+
+<div class="buttons">
+
+<a href="#" class="btn">Download CV</a>
+
+<a href="#contact" class="btn">Contact Me</a>
+
+</div>
+
+</div>
+
+<div class="right">
+
+<div class="image-box">
+
+<img src="atif.jpeg" alt="Atif">
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+<!-- ================= ABOUT SECTION ================= -->
+
+<section id="about" class="about">
+
+<div class="container">
+
+<h2 class="section-title">About Me</h2>
+
+<div class="about-container">
+
+<div class="image-box">
+
+<img src="atif.jpeg" alt="Atif">
+
+</div>
+
+<div class="about-text">
+
+<h3>Who Am I?</h3>
+
+<p>
+Hello! My name is <strong>Atif</strong>. I am a passionate Front-End Web Developer from Hyderabad, Sindh, Pakistan. I have 6 months of experience creating responsive and modern websites using HTML and CSS.
+
+I enjoy building clean, user-friendly and attractive websites that provide a great experience on both desktop and mobile devices.
+</p>
+
+<div class="info-grid">
+
+<div class="info-card">
+<h4>Name</h4>
+<p>Atif</p>
+</div>
+
+<div class="info-card">
+<h4>Location</h4>
+<p>Hyderabad, Sindh</p>
+</div>
+
+<div class="info-card">
+<h4>Country</h4>
+<p>Pakistan</p>
+</div>
+
+<div class="info-card">
+<h4>Experience</h4>
+<p>6 Months</p>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ================= SKILLS SECTION ================= -->
+
+<section id="skills" class="skills">
+
+<div class="container">
+
+<h2 class="section-title">My Skills</h2>
+
+<div class="skills-grid">
+
+<div class="skill-card">
+<h3>HTML5</h3>
+<p>95%</p>
+<div class="bar"><span style="width:95%"></span></div>
+</div>
+
+<div class="skill-card">
+<h3>CSS3</h3>
+<p>90%</p>
+<div class="bar"><span style="width:90%"></span></div>
+</div>
+
+<div class="skill-card">
+<h3>Responsive Design</h3>
+<p>90%</p>
+<div class="bar"><span style="width:90%"></span></div>
+</div>
+
+<div class="skill-card">
+<h3>JavaScript</h3>
+<p>60%</p>
+<div class="bar"><span style="width:60%"></span></div>
+</div>
+
+<div class="skill-card">
+<h3>PHP</h3>
+<p>60%</p>
+<div class="bar"><span style="width:60%"></span></div>
+</div>
+
+<div class="skill-card">
+<h3>MySQL</h3>
+<p>55%</p>
+<div class="bar"><span style="width:55%"></span></div>
+</div>
+
+</div>
+
+</div>
+</section>
+<!--================== SERVICES ==================-->
+
+<section class="services" id="services">
+
+<div class="container">
+
+<h2 class="section-title">My Services</h2>
+
+<div class="service-grid">
+
+<div class="service-card">
+
+<div class="icon">🌐</div>
+
+<h3>Responsive Website</h3>
+
+<p>
+Modern responsive websites that work perfectly on desktop, tablet and mobile devices.
+</p>
+
+</div>
+
+<div class="service-card">
+
+<div class="icon">🎨</div>
+
+<h3>Landing Page</h3>
+
+<p>
+Professional landing pages for businesses, personal brands and startups.
+</p>
+
+</div>
+
+<div class="service-card">
+
+<div class="icon">💼</div>
+
+<h3>Portfolio Website</h3>
+
+<p>
+Beautiful portfolio websites for freelancers, developers and creators.
+</p>
+
+</div>
+
+<div class="service-card">
+
+<div class="icon">🔐</div>
+
+<h3>Login System UI</h3>
+
+<p>
+Clean login and registration page designs with modern layouts.
+</p>
+
+</div>
+
+<div class="service-card">
+
+<div class="icon">📱</div>
+
+<h3>Mobile Friendly</h3>
+
+<p>
+Every website is optimized for mobile users with responsive layouts.
+</p>
+
+</div>
+
+<div class="service-card">
+
+<div class="icon">⚡</div>
+
+<h3>Fast Design</h3>
+
+<p>
+Lightweight HTML & CSS websites with clean code and better performance.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!--================== EXPERIENCE ==================-->
+
+<section class="experience">
+
+<div class="container">
+
+<h2 class="section-title">Experience</h2>
+
+<div class="experience-card">
+
+<h3>Front-End Web Developer</h3>
+
+<h4>6 Months Experience</h4>
+
+<p>
+
+I have spent the last six months learning and building responsive websites using HTML and CSS. During this time I completed multiple projects including a Gym Management System, Hospital Management System, Login System and Responsive Landing Pages.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!--================== PROJECTS ==================-->
+
+<section class="projects" id="projects">
+
+<div class="container">
+
+<h2 class="section-title">Featured Projects</h2>
+
+<div class="project-grid">
+
+<div class="project-card">
+
+<h3>Gym Management</h3>
+
+<p>
+Responsive dashboard UI for gym management.
+</p>
+
+<a href="#" class="btn">View Project</a>
+
+</div>
+
+<div class="project-card">
+
+<h3>Hospital Management</h3>
+
+<p>
+Hospital management interface using HTML and CSS.
+</p>
+
+<a href="#" class="btn">View Project</a>
+
+</div>
+
+<div class="project-card">
+
+<h3>Login System</h3>
+
+<p>
+Professional Login and Registration page.
+</p>
+
+<a href="#" class="btn">View Project</a>
+
+</div>
+
+<div class="project-card">
+
+<h3>Calculator</h3>
+
+<p>
+Simple calculator with responsive interface.
+</p>
+
+<a href="#" class="btn">View Project</a>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+</body>
+</html>
